@@ -1,0 +1,49 @@
+# Laravel & Framework
+/vendor
+/node_modules
+/.phpunit.cache
+.phpunit.result.cache
+phpstan.neon
+build/
+
+# Environment & Configuration
+.env
+.env.backup
+.env.local
+.env.production.local
+.env.production
+.phpactor.json
+auth.json
+
+# Build & Public Assets
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/storage/logs/*
+!/storage/logs/.gitkeep
+
+# IDE & Editor
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+*.swp
+*.swo
+*~
+
+# Docker
+docker/mysql/data/
+docker/*/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing & Logs
+npm-debug.log
+yarn-error.log
+Homestead.json
+Homestead.yaml
