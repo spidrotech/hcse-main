@@ -1,0 +1,289 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Relation ''products'' is not found in App\\Models\\Offer model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Domain/Offer/OfferRepository.php
+
+		-
+			message: '#^Method App\\Domain\\Offer\\OfferService\:\:create\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Domain/Offer/OfferService.php
+
+		-
+			message: '#^Method App\\Domain\\Offer\\OfferService\:\:getPublished\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Domain/Offer/OfferService.php
+
+		-
+			message: '#^Method App\\Domain\\Offer\\OfferService\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Domain/Offer/OfferService.php
+
+		-
+			message: '#^Parameter \#1 \$data of static method App\\Domain\\Offer\\CreateUpdateOfferDTO\:\:fromArray\(\) expects array\{name\: string, slug\: string, image\?\: string\|null, description\?\: string\|null, state\: int\|string\}, array given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Domain/Offer/OfferService.php
+
+		-
+			message: '#^Method App\\Domain\\Offer\\OfferState\:\:values\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Domain/Offer/OfferState.php
+
+		-
+			message: '#^Method App\\Domain\\Product\\CreateUpdateProductDTO\:\:fromArray\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Domain/Product/CreateUpdateProductDTO.php
+
+		-
+			message: '#^Method App\\Domain\\Product\\CreateUpdateProductDTO\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Domain/Product/CreateUpdateProductDTO.php
+
+		-
+			message: '#^Method App\\Domain\\Product\\ProductRepository\:\:byOffer\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Domain/Product/ProductRepository.php
+
+		-
+			message: '#^Method App\\Domain\\Product\\ProductService\:\:create\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Domain/Product/ProductService.php
+
+		-
+			message: '#^Method App\\Domain\\Product\\ProductService\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Domain/Product/ProductService.php
+
+		-
+			message: '#^Method App\\Domain\\Product\\ProductState\:\:values\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Domain/Product/ProductState.php
+
+		-
+			message: '#^Relation ''products'' is not found in App\\Models\\Offer model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Api/OfferController.php
+
+		-
+			message: '#^Cannot access property \$email on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Controllers/Auth/ConfirmablePasswordController.php
+
+		-
+			message: '#^Cannot call method hasVerifiedEmail\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Auth/EmailVerificationNotificationController.php
+
+		-
+			message: '#^Cannot call method sendEmailVerificationNotification\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Auth/EmailVerificationNotificationController.php
+
+		-
+			message: '#^Cannot call method hasVerifiedEmail\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Auth/EmailVerificationPromptController.php
+
+		-
+			message: '#^Cannot call method update\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Auth/PasswordController.php
+
+		-
+			message: '#^Cannot call method hasVerifiedEmail\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Auth/VerifyEmailController.php
+
+		-
+			message: '#^Cannot call method markEmailAsVerified\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Auth/VerifyEmailController.php
+
+		-
+			message: '#^Parameter \#1 \$user of class Illuminate\\Auth\\Events\\Verified constructor expects Illuminate\\Contracts\\Auth\\MustVerifyEmail, App\\Models\\User\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Auth/VerifyEmailController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\DashboardController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/DashboardController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Http\\Request\:\:validated\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OfferController\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OfferController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OfferController\:\:destroy\(\) has parameter \$offerId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OfferController\:\:edit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OfferController\:\:edit\(\) has parameter \$offerId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OfferController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OfferController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OfferController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\OfferController\:\:update\(\) has parameter \$offerId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Parameter \#1 \$offer of method App\\Domain\\Offer\\OfferService\:\:delete\(\) expects App\\Models\\Offer, App\\Models\\Offer\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Offer\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Parameter \#1 \$offer of method App\\Domain\\Offer\\OfferService\:\:update\(\) expects App\\Models\\Offer, App\\Models\\Offer\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Offer\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Relation ''products'' is not found in App\\Models\\Offer model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/OfferController.php
+
+		-
+			message: '#^Cannot access property \$email_verified_at on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Controllers/ProfileController.php
+
+		-
+			message: '#^Cannot call method delete\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/ProfileController.php
+
+		-
+			message: '#^Cannot call method fill\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/ProfileController.php
+
+		-
+			message: '#^Cannot call method isDirty\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/ProfileController.php
+
+		-
+			message: '#^Cannot call method save\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/ProfileController.php
+
+		-
+			message: '#^Cannot access property \$id on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Requests/ProfileUpdateRequest.php
+
+		-
+			message: '#^Parameter \#2 \$string of function explode expects string, bool\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: config/app.php
+
+		-
+			message: '#^Parameter \#1 \$title of static method Illuminate\\Support\\Str\:\:slug\(\) expects string, bool\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: config/cache.php
+
+		-
+			message: '#^Parameter \#1 \$title of static method Illuminate\\Support\\Str\:\:slug\(\) expects string, bool\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: config/database.php
+
+		-
+			message: '#^Parameter \#2 \$string of function explode expects string, bool\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: config/logging.php
+
+		-
+			message: '#^Parameter \#1 \$url of function parse_url expects string, bool\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: config/mail.php
+
+		-
+			message: '#^Parameter \#2 \$string of function explode expects string, bool\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: config/sanctum.php
+
+		-
+			message: '#^Parameter \#1 \$title of static method Illuminate\\Support\\Str\:\:slug\(\) expects string, bool\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: config/session.php

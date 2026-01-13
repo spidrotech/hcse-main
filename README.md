@@ -115,4 +115,3 @@ Prérequis
 Tests et qualité
 - Lancer les tests: phpunit ou php artisan test
 - Lancer PHPStan: vendor/bin/phpstan analyse --level=8 (ajustez le niveau si vous visez plus)
-

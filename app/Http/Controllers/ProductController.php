@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Product\ProductService;
+use App\Domain\Product\ProductState;
 use App\Models\Offer;
 use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
@@ -10,10 +12,12 @@ use Illuminate\View\View;
 
 class ProductController extends Controller
 {
+    public function __construct(private ProductService $service) {}
+
     public function index(string $offerId): View
     {
         $offer = Offer::findOrFail($offerId);
-        $products = $offer->products()->latest()->get();
+        $products = Product::where('offer_id', $offerId)->latest()->get();
 
         return view('products.index', compact('offer', 'products'));
     }
@@ -21,8 +25,11 @@ class ProductController extends Controller
     public function create(string $offerId): View
     {
         $offer = Offer::findOrFail($offerId);
-        $product = new Product();
-        return view('products.create', compact('offer', 'product'));
+
+        return view('products.create', [
+            'offer' => $offer,
+            'states' => ProductState::cases(),
+        ]);
     }
 
     public function store(Request $request, string $offerId): RedirectResponse
@@ -34,16 +41,11 @@ class ProductController extends Controller
             'sku' => ['required', 'string', 'max:255', 'unique:products,sku'],
             'image' => ['required', 'file'],
             'price' => ['required', 'numeric', 'min:0'],
-            'state' => ['required', 'in:' . implode(',', array_keys(Product::$states))],
+            'state' => ['required', 'in:'.implode(',', ProductState::values())],
         ]);
 
-        $product = new Product($data);
-        $product->offer_id = $offer->id;
-        $product->save();
-
-        if ($request->hasFile('image')) {
-            $product->update(['image' => $request->file('image')->store('products', ['disk' => 'public'])]);
-        }
+        $data['offer_id'] = $offer->id;
+        $this->service->create($data);
 
         return redirect()
             ->route('offers.products.index', $offer->id)
@@ -54,7 +56,12 @@ class ProductController extends Controller
     {
         $offer = Offer::findOrFail($offerId);
         $product = $offer->products()->findOrFail($productId);
-        return view('products.edit', compact('offer', 'product'));
+
+        return view('products.edit', [
+            'offer' => $offer,
+            'product' => $product,
+            'states' => ProductState::cases(),
+        ]);
     }
 
     public function update(Request $request, string $offerId, string $productId): RedirectResponse
@@ -64,17 +71,13 @@ class ProductController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'sku' => ['required', 'string', 'max:255', 'unique:products,sku,' . $product->id],
+            'sku' => ['required', 'string', 'max:255', 'unique:products,sku,'.$product->id],
             'image' => ['nullable', 'file'],
             'price' => ['required', 'numeric', 'min:0'],
-            'state' => ['required', 'in:' . implode(',', array_keys(Product::$states))],
+            'state' => ['required', 'in:'.implode(',', ProductState::values())],
         ]);
 
-        $product->update($data);
-
-        if ($request->hasFile('image')) {
-            $product->update(['image' => $request->file('image')->store('products', ['disk' => 'public'])]);
-        }
+        $this->service->update($product, $data);
 
         return redirect()
             ->route('offers.products.index', $offer->id)
@@ -85,7 +88,7 @@ class ProductController extends Controller
     {
         $offer = Offer::findOrFail($offerId);
         $product = $offer->products()->findOrFail($productId);
-        $product->delete();
+        $this->service->delete($product);
 
         return redirect()
             ->route('offers.products.index', $offer->id)

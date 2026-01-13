@@ -2,15 +2,15 @@
 
 namespace App\Models;
 
+use Database\Factories\ProductFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends Model
 {
-    public static $states = [
-        'draft' => 'Brouillon',
-        'published' => 'Publié',
-        'invisible' => 'Invisible',
-    ];
+    /** @use HasFactory<ProductFactory> */
+    use HasFactory;
 
     protected $fillable = [
         'offer_id',
@@ -21,7 +21,10 @@ class Product extends Model
         'state',
     ];
 
-    public function offer()
+    /**
+     * @return BelongsTo<Offer, self>
+     */
+    public function offer(): BelongsTo
     {
         return $this->belongsTo(Offer::class);
     }
