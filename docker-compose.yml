@@ -17,11 +17,18 @@ services:
       - DB_USERNAME=laravel
       - DB_PASSWORD=secret
     volumes:
-      - ./:/var/www
+      - ./:/var/www:cached
       - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+      - /var/www/node_modules
+      - /var/www/vendor
     depends_on:
-      - mysql
-      - redis
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     networks:
       - laravel
     ports:
@@ -38,12 +45,18 @@ services:
       MYSQL_USER: laravel
       MYSQL_ALLOW_EMPTY_PASSWORD: 0
     volumes:
-      - ./docker/mysql/data:/var/lib/mysql
+      - ./docker/mysql/data:/var/lib/mysql:delegated
       - ./docker/mysql/my.cnf:/etc/mysql/conf.d/my.cnf
     ports:
       - "3306:3306"
     networks:
       - laravel
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "laravel", "-psecret"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   phpmyadmin:
     image: phpmyadmin:latest
@@ -58,15 +71,6 @@ services:
       - "8081:80"
     depends_on:
       - mysql
-    networks:
-      - laravel
-
-  redis:
-    image: redis:7-alpine
-    container_name: laravel_redis
-    restart: unless-stopped
-    ports:
-      - "6379:6379"
     networks:
       - laravel
 

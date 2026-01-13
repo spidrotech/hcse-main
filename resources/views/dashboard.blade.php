@@ -80,7 +80,7 @@
                                             <a href="{{ route('offers.show', $offer) }}">{{ $offer->id }}</a>
                                         </td>
                                         <td class="px-4 py-3 whitespace-nowrap">
-                                            <img src="{{ asset($offer->image) }}" alt="Image of {{ $offer->name }}" class="h-12 w-12 object-cover rounded-md border border-gray-200 dark:border-gray-700" loading="lazy">
+                                            <img src="{{ asset($offer->image) }}"  class="h-12 w-12 object-cover rounded-md border border-gray-200 dark:border-gray-700" loading="lazy">
                                         </td>
                                         <td class="px-4 py-3 whitespace-nowrap font-medium text-gray-900 dark:text-gray-100">
                                             <a href="{{ route('offers.show', $offer) }}">{{ $offer->name }}</a>
