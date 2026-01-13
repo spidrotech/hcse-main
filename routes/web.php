@@ -17,7 +17,7 @@ Route::prefix('offers')->name('offers.')->middleware(['auth', 'verified'])->grou
     Route::post('/', [OfferController::class, 'store'])->name('store');
     Route::get('/{offerId}', [OfferController::class, 'show'])->name('show');
     Route::get('/{offerId}/edit', [OfferController::class, 'edit'])->name('edit');
-    Route::patch('/{offerId}', [OfferController::class, 'update'])->name('update');
+    Route::put('/{offerId}', [OfferController::class, 'update'])->name('update');
     Route::delete('/{offerId}', [OfferController::class, 'destroy'])->name('destroy');
 
     // Products management nested under offers
@@ -26,7 +26,7 @@ Route::prefix('offers')->name('offers.')->middleware(['auth', 'verified'])->grou
         Route::get('/create', [ProductController::class, 'create'])->name('create');
         Route::post('/', [ProductController::class, 'store'])->name('store');
         Route::get('/{productId}/edit', [ProductController::class, 'edit'])->name('edit');
-        Route::patch('/{productId}', [ProductController::class, 'update'])->name('update');
+        Route::put('/{productId}', [ProductController::class, 'update'])->name('update');
         Route::delete('/{productId}', [ProductController::class, 'destroy'])->name('destroy');
     });
 });

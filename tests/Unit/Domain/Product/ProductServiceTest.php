@@ -5,17 +5,22 @@ namespace Tests\Unit\Domain\Product;
 use App\Domain\Product\ProductService;
 use App\Models\Offer;
 use App\Models\Product;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ProductServiceTest extends TestCase
 {
+    use RefreshDatabase;
+
     private ProductService $service;
 
     protected function setUp(): void
     {
         parent::setUp();
         $this->service = app(ProductService::class);
+        Storage::fake('public');
     }
 
     public function test_create_product_with_image(): void

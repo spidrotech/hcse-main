@@ -33,6 +33,8 @@ RUN docker-php-ext-configure gd \
     zip \
     mbstring
 
+RUN pecl install pcov && docker-php-ext-enable pcov 
+
 # Install Redis
 RUN pecl install redis && docker-php-ext-enable redis
 

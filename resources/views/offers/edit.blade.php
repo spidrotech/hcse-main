@@ -34,7 +34,7 @@
 
                             <div>
                                 <x-input-label for="image" value="Image" />
-                                <img src="{{ asset('storage/' . $offer->image) }}" alt="{{ $offer->name }}" class="margin-x-auto h-20" />
+                                <img src="{{ asset( $offer->image) }}" alt="{{ $offer->name }}" class="margin-x-auto h-20" />
                                 <x-file-input id="image" name="image" class="mt-1 block w-full" required />
                                 <x-input-error class="mt-2" :messages="$errors->get('image')" />
                             </div>

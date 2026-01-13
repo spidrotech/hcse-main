@@ -48,10 +48,10 @@
                                 Tous
                             </x-nav-link>
                         </div>
-                        @foreach(\App\Models\Offer::$states as $state => $label)
+                        @foreach(\App\Domain\Offer\OfferState::cases() as $state)
                             <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                                <x-nav-link :href="route('dashboard', ['state' => $state])" :active="request('state') == $state">
-                                    {{ $label }}
+                                <x-nav-link :href="route('dashboard', ['state' => $state->value])" :active="request('state') == $state->value">
+                                    {{ $state->label() }}
                                 </x-nav-link>
                             </div>
                         @endforeach
@@ -76,7 +76,10 @@
                                             <a href="{{ route('offers.show', $offer) }}">{{ $offer->id }}</a>
                                         </td>
                                         <td class="px-4 py-3 whitespace-nowrap">
-                                            <img src="{{ asset('storage/'.$offer->image) }}" alt="Image of {{ $offer->name }}" class="h-12 w-12 object-cover rounded-md border border-gray-200 dark:border-gray-700">
+                                            <img src="{{ asset($offer->image) }}" alt="Image of {{ $offer->name }}" class="h-12 w-12 object-cover rounded-md border border-gray-200 dark:border-gray-700">
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <img src="{{ $offer->image }}" alt="{{ $offer->name }}" class="h-10 w-10 rounded-lg object-cover">
                                         </td>
                                         <td class="px-4 py-3 whitespace-nowrap font-medium text-gray-900 dark:text-gray-100">
                                             <a href="{{ route('offers.show', $offer) }}">{{ $offer->name }}</a>
@@ -86,7 +89,23 @@
                                             <div class="line-clamp-2">{{ $offer->description }}</div>
                                         </td>
                                         <td class="px-4 py-3">
-                                            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200 px-2 py-1">{{ \App\Models\Offer::$states[$offer->state] }}</span>
+                                            @php
+                                                $state = \App\Domain\Offer\OfferState::from($offer->state);
+                                                $colors = [
+                                                    'draft' => 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
+                                                    'published' => 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+                                                    'hidden' => 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
+                                                ];
+                                                $icons = [
+                                                    'draft' => '✏️',
+                                                    'published' => '✓',
+                                                    'hidden' => '👁️‍🗨️',
+                                                ];
+                                            @endphp
+                                            <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium {{ $colors[$state->value] }}">
+                                                <span>{{ $icons[$state->value] }}</span>
+                                                {{ $state->label() }}
+                                            </span>
                                         </td>
                                         <td class="px-4 py-3 text-right whitespace-nowrap">
                                             <x-primary-link href="{{ route('offers.edit', $offer) }}">Modifier</x-primary-link>

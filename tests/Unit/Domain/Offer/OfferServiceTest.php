@@ -4,17 +4,22 @@ namespace Tests\Unit\Domain\Offer;
 
 use App\Domain\Offer\OfferService;
 use App\Models\Offer;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class OfferServiceTest extends TestCase
 {
+    use RefreshDatabase;
+
     private OfferService $service;
 
     protected function setUp(): void
     {
         parent::setUp();
         $this->service = app(OfferService::class);
+        Storage::fake('public');
     }
 
     public function test_create_offer_with_image(): void
