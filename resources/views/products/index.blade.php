@@ -37,7 +37,7 @@
                                         <td class="px-4 py-3">{{ $product->id }}</td>
                                         <td class="px-4 py-3">
                                             @if($product->image)
-                                                <img src="{{ asset('storage/'.$product->image) }}" alt="Image {{ $product->name }}" class="h-12 w-12 object-cover rounded-md border border-gray-200 dark:border-gray-700">
+                                                <img src="{{ asset($product->image) }}" alt="Image {{ $product->name }}" class="h-12 w-12 object-cover rounded-md border border-gray-200 dark:border-gray-700">
                                             @else
                                                 <span class="text-gray-400">—</span>
                                             @endif

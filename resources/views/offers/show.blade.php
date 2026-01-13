@@ -12,7 +12,7 @@
                     <div class="flex items-start gap-6 mb-6">
                         <div class="w-32 h-32 flex-shrink-0 border border-gray-200 dark:border-gray-700 rounded-md overflow-hidden bg-gray-50 dark:bg-gray-700">
                             @if($offer->image)
-                                <img src="{{ asset('storage/'.$offer->image) }}" alt="Image {{ $offer->name }}" style="width: 200px">
+                                <img src="{{ asset($offer->image) }}" alt="Image {{ $offer->name }}" style="width: 200px">
                             @else
                                 <div class="w-full h-full flex items-center justify-center text-gray-400">—</div>
                             @endif
@@ -57,7 +57,7 @@
                                         <td class="px-4 py-3">{{ $product->id }}</td>
                                         <td class="px-4 py-3">
                                             @if($product->image)
-                                                <img src="{{ asset('storage/'.$product->image) }}" alt="Image {{ $product->name }}" class="h-12 w-12 object-cover rounded-md border border-gray-200 dark:border-gray-700">
+                                                <img src="{{ asset($product->image) }}" alt="Image {{ $product->name }}" class="h-12 w-12 object-cover rounded-md border border-gray-200 dark:border-gray-700">
                                             @else
                                                 <span class="text-gray-400">—</span>
                                             @endif
