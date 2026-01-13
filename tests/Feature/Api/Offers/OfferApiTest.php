@@ -36,7 +36,7 @@ class OfferApiTest extends TestCase
         $response->assertStatus(200);
         $data = $response->json();
         // Check that we got at least one offer
-        $this->assertGreater(count($data), 0);
+        $this->assertGreaterThan(0, count($data));
     }
 
     public function test_api_excludes_hidden_offers(): void

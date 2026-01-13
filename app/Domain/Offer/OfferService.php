@@ -36,6 +36,11 @@ class OfferService
             $data['image'] = $data['image']->store('offers', ['disk' => 'public']);
         }
 
+        // Préserver la description existante si elle n'est pas fournie
+        if (!isset($data['description']) || $data['description'] === null) {
+            $data['description'] = $offer->description;
+        }
+
         /** @var array{name: string, slug: string, image?: string|null, description?: string|null, state: int|string} $data */
         $dto = CreateUpdateOfferDTO::fromArray($data, $offer->image);
 

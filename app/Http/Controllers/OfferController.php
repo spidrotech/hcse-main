@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Domain\Offer\OfferService;
 use App\Domain\Offer\OfferState;
+use App\Http\Requests\StoreOfferRequest;
+use App\Http\Requests\UpdateOfferRequest;
 use App\Models\Offer;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 
 class OfferController extends Controller
 {
@@ -18,17 +19,11 @@ class OfferController extends Controller
         return view('offers.create', ['states' => OfferState::cases()]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreOfferRequest $request): RedirectResponse
     {
-        $this->service->create($request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255', 'unique:offers,slug'],
-            'image' => ['required', 'image'],
-            'description' => ['nullable', 'string', 'max:255'],
-            'state' => ['required', 'string', 'in:'.implode(',', OfferState::values())],
-        ]));
+        $this->service->create($request->validated());
 
-        return redirect()->route('dashboard');
+        return redirect()->route('dashboard')->with('success', 'Offre créée avec succès.');
     }
 
     public function edit(int $offerId): View
@@ -41,19 +36,12 @@ class OfferController extends Controller
         ]);
     }
 
-    public function update(Request $request, int $offerId): RedirectResponse
+    public function update(UpdateOfferRequest $request, int $offerId): RedirectResponse
     {
         $offer = Offer::findOrFail($offerId);
+        $this->service->update($offer, $request->validated());
 
-        $this->service->update($offer, $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255'],
-            'image' => ['nullable', 'image'],
-            'description' => ['nullable', 'string', 'max:255'],
-            'state' => ['required', 'string', 'in:'.implode(',', OfferState::values())],
-        ]));
-
-        return redirect()->route('dashboard');
+        return redirect()->route('dashboard')->with('success', 'Offre mise à jour avec succès.');
     }
 
     public function destroy(int $offerId): RedirectResponse
@@ -61,12 +49,12 @@ class OfferController extends Controller
         $offer = Offer::findOrFail($offerId);
         $this->service->delete($offer);
 
-        return redirect()->route('dashboard');
+        return redirect()->route('dashboard')->with('success', 'Offre supprimée avec succès.');
     }
 
     public function show(int $offerId): View
     {
-        $offer = Offer::findOrFail($offerId);
+        $offer = Offer::with('products')->findOrFail($offerId);
 
         return view('offers.show', compact('offer'));
     }

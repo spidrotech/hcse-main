@@ -18,7 +18,7 @@ class VerifyEmailController extends Controller
     {
         $user = $request->user();
         if ($user === null) {
-            return redirect()->route('login');  // TODO: à vérifier si c'est la bonne route
+            return redirect()->route('login');
         }
 
         if ($user->hasVerifiedEmail()) {

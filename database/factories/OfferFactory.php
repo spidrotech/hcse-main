@@ -23,7 +23,7 @@ class OfferFactory extends Factory
             'name' => $this->faker->sentence(3),
             'slug' => $this->faker->unique()->slug(),
             'description' => $this->faker->paragraph(),
-            'image' => 'offers/default-' . $this->faker->uuid() . '.jpg',   // TODO: update image handling
+            'image' => 'offers/default-' . $this->faker->uuid() . '.jpg',
             'state' => 'draft',
         ];
     }
@@ -45,6 +45,16 @@ class OfferFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'state' => 'hidden',
+        ]);
+    }
+
+    /**
+     * State for specific OfferState.
+     */
+    public function ofState(\App\Domain\Offer\OfferState $state): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'state' => $state->value,
         ]);
     }
 

@@ -18,7 +18,7 @@
 
                         <form method="post" action="{{ route('offers.update', $offer->id) }}" class="mt-6 space-y-6" enctype="multipart/form-data">
                             @csrf
-                            @method('patch')
+                            @method('put')
 
                             <div>
                                 <x-input-label for="name" value="Nom" />
@@ -34,14 +34,16 @@
 
                             <div>
                                 <x-input-label for="image" value="Image" />
-                                <img src="{{ asset( $offer->image) }}" alt="{{ $offer->name }}" class="margin-x-auto h-20" />
-                                <x-file-input id="image" name="image" class="mt-1 block w-full" required />
+                                <img src="{{ asset($offer->image) }}" alt="{{ $offer->name }}" class="mx-auto h-20 mb-2" />
+                                <x-file-input id="image" name="image" class="mt-1 block w-full" />
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Laisser vide pour garder l'image actuelle</p>
                                 <x-input-error class="mt-2" :messages="$errors->get('image')" />
                             </div>
 
                             <div>
                                 <x-input-label for="description" value="Description" />
-                                <x-text-area id="description" name="description" class="mt-1 block w-full" :value="old('description', $offer->description)" />
+                                <textarea id="description" name="description" class="mt-1 block w-full border border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm">{{ old('description', $offer->description) }}</textarea>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Laisser vide pour garder la description actuelle</p>
                                 <x-input-error class="mt-2" :messages="$errors->get('description')" />
                             </div>
 

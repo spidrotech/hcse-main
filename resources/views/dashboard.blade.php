@@ -22,7 +22,8 @@
                                     name="name"
                                     id="name"
                                     value="{{ request('name') }}"
-                                    class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500"
+                                    placeholder="Chercher par nom..."
+                                    class="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500"
                                 />
                             </div>
                             <div class="flex-1">
@@ -32,11 +33,14 @@
                                     name="slug"
                                     id="slug"
                                     value="{{ request('slug') }}"
-                                    class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500"
+                                    placeholder="Chercher par slug..."
+                                    class="mt-1 block w-full px-3 py-2 rounded-md border border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500"
                                 />
                             </div>
                             <div class="pt-4">
-                                <x-secondary-button>Filtrer</x-secondary-button>
+                                <button type="submit" class="inline-flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-500 rounded-md font-semibold text-xs text-gray-700 dark:text-gray-300 uppercase tracking-widest shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 disabled:opacity-25 transition ease-in-out duration-150">
+                                    Filtrer
+                                </button>
                             </div>
                         </div>
                         <input type="hidden" name="state" value="{{ request('state') }}">
@@ -76,10 +80,7 @@
                                             <a href="{{ route('offers.show', $offer) }}">{{ $offer->id }}</a>
                                         </td>
                                         <td class="px-4 py-3 whitespace-nowrap">
-                                            <img src="{{ asset($offer->image) }}" alt="Image of {{ $offer->name }}" class="h-12 w-12 object-cover rounded-md border border-gray-200 dark:border-gray-700">
-                                        </td>
-                                        <td class="px-4 py-3">
-                                            <img src="{{ $offer->image }}" alt="{{ $offer->name }}" class="h-10 w-10 rounded-lg object-cover">
+                                            <img src="{{ asset($offer->image) }}" alt="Image of {{ $offer->name }}" class="h-12 w-12 object-cover rounded-md border border-gray-200 dark:border-gray-700" loading="lazy">
                                         </td>
                                         <td class="px-4 py-3 whitespace-nowrap font-medium text-gray-900 dark:text-gray-100">
                                             <a href="{{ route('offers.show', $offer) }}">{{ $offer->name }}</a>
@@ -114,6 +115,11 @@
                                 @endforeach
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="mt-6">
+                        {{ $offers->links() }}
                     </div>
 
                 </div>
