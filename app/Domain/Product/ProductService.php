@@ -10,7 +10,7 @@ class ProductService
     public function __construct(private ProductRepository $repository) {}
 
     /**
-     * @param array<string, mixed> $data
+     * @param  array<string, mixed>  $data
      */
     public function create(array $data): Product
     {
@@ -19,11 +19,12 @@ class ProductService
         }
 
         $dto = CreateUpdateProductDTO::fromArray($data);
+
         return $this->repository->create($dto);
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param  array<string, mixed>  $data
      */
     public function update(Product $product, array $data): Product
     {
@@ -35,6 +36,7 @@ class ProductService
         }
 
         $dto = CreateUpdateProductDTO::fromArray($data, $product->image);
+
         return $this->repository->update($product, $dto);
     }
 

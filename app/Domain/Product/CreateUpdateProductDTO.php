@@ -14,7 +14,7 @@ class CreateUpdateProductDTO
     ) {}
 
     /**
-     * @param array<string, mixed> $data
+     * @param  array<string, mixed>  $data
      */
     public static function fromArray(array $data, ?string $existingImage = null): self
     {

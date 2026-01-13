@@ -10,7 +10,7 @@ enum OfferState: string
 
     public function label(): string
     {
-        return match($this) {
+        return match ($this) {
             self::DRAFT => 'Brouillon',
             self::PUBLISHED => 'Publié',
             self::HIDDEN => 'Masqué',

@@ -2,7 +2,6 @@
 
 namespace Tests\Unit\Domain\Offer;
 
-use App\Domain\Offer\OfferRepository;
 use App\Domain\Offer\OfferService;
 use App\Models\Offer;
 use Illuminate\Http\UploadedFile;
@@ -71,6 +70,6 @@ class OfferServiceTest extends TestCase
         $published = $this->service->getPublished();
 
         $this->assertCount(3, $published);
-        $published->each(fn(Offer $o) => $this->assertEquals('published', $o->state));
+        $published->each(fn (Offer $o) => $this->assertEquals('published', $o->state));
     }
 }

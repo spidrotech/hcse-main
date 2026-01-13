@@ -29,8 +29,7 @@ class Offer extends Model
     ];
 
     /**
-     * @param Builder<self> $query
-     * @param string $state
+     * @param  Builder<self>  $query
      * @return Builder<self>
      */
     public function scopeOfState(Builder $query, string $state): Builder
@@ -40,9 +39,8 @@ class Offer extends Model
 
     /**
      * @return HasMany<Product, self>
-     * 
      */
-    public function products(): HasMany 
+    public function products(): HasMany
     {
         return $this->hasMany(Product::class);
     }

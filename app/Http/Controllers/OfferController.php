@@ -25,7 +25,7 @@ class OfferController extends Controller
             'slug' => ['required', 'string', 'max:255', 'unique:offers,slug'],
             'image' => ['required', 'image'],
             'description' => ['nullable', 'string', 'max:255'],
-            'state' => ['required', 'string', 'in:' . implode(',', OfferState::values())],
+            'state' => ['required', 'string', 'in:'.implode(',', OfferState::values())],
         ]));
 
         return redirect()->route('dashboard');
@@ -34,6 +34,7 @@ class OfferController extends Controller
     public function edit(int $offerId): View
     {
         $offer = Offer::findOrFail($offerId);
+
         return view('offers.edit', [
             'offer' => $offer,
             'states' => OfferState::cases(),
@@ -49,7 +50,7 @@ class OfferController extends Controller
             'slug' => ['required', 'string', 'max:255'],
             'image' => ['nullable', 'image'],
             'description' => ['nullable', 'string', 'max:255'],
-            'state' => ['required', 'string', 'in:' . implode(',', OfferState::values())],
+            'state' => ['required', 'string', 'in:'.implode(',', OfferState::values())],
         ]));
 
         return redirect()->route('dashboard');
@@ -66,6 +67,7 @@ class OfferController extends Controller
     public function show(int $offerId): View
     {
         $offer = Offer::findOrFail($offerId);
+
         return view('offers.show', compact('offer'));
     }
 }

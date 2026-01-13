@@ -18,12 +18,14 @@ class ProductController extends Controller
     {
         $offer = Offer::findOrFail($offerId);
         $products = Product::where('offer_id', $offerId)->latest()->get();
+
         return view('products.index', compact('offer', 'products'));
     }
 
     public function create(string $offerId): View
     {
         $offer = Offer::findOrFail($offerId);
+
         return view('products.create', [
             'offer' => $offer,
             'states' => ProductState::cases(),
@@ -39,7 +41,7 @@ class ProductController extends Controller
             'sku' => ['required', 'string', 'max:255', 'unique:products,sku'],
             'image' => ['required', 'file'],
             'price' => ['required', 'numeric', 'min:0'],
-            'state' => ['required', 'in:' . implode(',', ProductState::values())],
+            'state' => ['required', 'in:'.implode(',', ProductState::values())],
         ]);
 
         $data['offer_id'] = $offer->id;
@@ -54,6 +56,7 @@ class ProductController extends Controller
     {
         $offer = Offer::findOrFail($offerId);
         $product = $offer->products()->findOrFail($productId);
+
         return view('products.edit', [
             'offer' => $offer,
             'product' => $product,
@@ -68,10 +71,10 @@ class ProductController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'sku' => ['required', 'string', 'max:255', 'unique:products,sku,' . $product->id],
+            'sku' => ['required', 'string', 'max:255', 'unique:products,sku,'.$product->id],
             'image' => ['nullable', 'file'],
             'price' => ['required', 'numeric', 'min:0'],
-            'state' => ['required', 'in:' . implode(',', ProductState::values())],
+            'state' => ['required', 'in:'.implode(',', ProductState::values())],
         ]);
 
         $this->service->update($product, $data);

@@ -3,7 +3,6 @@
 namespace App\Domain\Product;
 
 use App\Models\Product;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Storage;
 
 class ProductRepository
@@ -31,6 +30,7 @@ class ProductRepository
     public function update(Product $product, CreateUpdateProductDTO $dto): Product
     {
         $product->update($dto->toArray());
+
         return $product;
     }
 
@@ -39,6 +39,7 @@ class ProductRepository
         if ($product->image) {
             Storage::disk('public')->delete($product->image);
         }
+
         return (bool) $product->delete();
     }
 }

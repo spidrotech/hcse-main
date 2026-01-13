@@ -18,9 +18,8 @@ class Product extends Model
 
     /**
      * @return BelongsTo<Offer, self>
-     * 
      */
-    public function offer(): BelongsTo 
+    public function offer(): BelongsTo
     {
         return $this->belongsTo(Offer::class);
     }

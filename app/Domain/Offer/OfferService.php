@@ -10,7 +10,7 @@ class OfferService
     public function __construct(private OfferRepository $repository) {}
 
     /**
-     * @param array<string, mixed> $data
+     * @param  array<string, mixed>  $data
      */
     public function create(array $data): Offer
     {
@@ -20,11 +20,12 @@ class OfferService
 
         /** @var array{name: string, slug: string, image?: string|null, description?: string|null, state: int|string} $data */
         $dto = CreateUpdateOfferDTO::fromArray($data);
+
         return $this->repository->create($dto);
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param  array<string, mixed>  $data
      */
     public function update(Offer $offer, array $data): Offer
     {
@@ -37,6 +38,7 @@ class OfferService
 
         /** @var array{name: string, slug: string, image?: string|null, description?: string|null, state: int|string} $data */
         $dto = CreateUpdateOfferDTO::fromArray($data, $offer->image);
+
         return $this->repository->update($offer, $dto);
     }
 
@@ -45,6 +47,7 @@ class OfferService
         if ($offer->image) {
             Storage::disk('public')->delete($offer->image);
         }
+
         return $this->repository->delete($offer);
     }
 

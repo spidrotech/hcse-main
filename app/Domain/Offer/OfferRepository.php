@@ -29,7 +29,7 @@ class OfferRepository
     {
         return Offer::ofState('published')->with('products')->get();
     }
-    
+
     /**
      * @return Collection<int, Offer>
      */
@@ -46,6 +46,7 @@ class OfferRepository
     public function update(Offer $offer, CreateUpdateOfferDTO $dto): Offer
     {
         $offer->update($dto->toArray());
+
         return $offer;
     }
 
