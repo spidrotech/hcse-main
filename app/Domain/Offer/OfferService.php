@@ -9,16 +9,23 @@ class OfferService
 {
     public function __construct(private OfferRepository $repository) {}
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function create(array $data): Offer
     {
         if (isset($data['image'])) {
             $data['image'] = $data['image']->store('offers', ['disk' => 'public']);
         }
 
+        /** @var array{name: string, slug: string, image?: string|null, description?: string|null, state: int|string} $data */
         $dto = CreateUpdateOfferDTO::fromArray($data);
         return $this->repository->create($dto);
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function update(Offer $offer, array $data): Offer
     {
         if (isset($data['image'])) {
@@ -28,6 +35,7 @@ class OfferService
             $data['image'] = $data['image']->store('offers', ['disk' => 'public']);
         }
 
+        /** @var array{name: string, slug: string, image?: string|null, description?: string|null, state: int|string} $data */
         $dto = CreateUpdateOfferDTO::fromArray($data, $offer->image);
         return $this->repository->update($offer, $dto);
     }
@@ -40,6 +48,9 @@ class OfferService
         return $this->repository->delete($offer);
     }
 
+    /**
+     * @return \Illuminate\Database\Eloquent\Collection<int, Offer>
+     */
     public function getPublished()
     {
         return $this->repository->published();

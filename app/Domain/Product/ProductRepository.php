@@ -18,9 +18,9 @@ class ProductRepository
         return Product::findOrFail($id);
     }
 
-    public function byOffer(int $offerId): Collection
+    public function byOffer(int $offerId): ?Product
     {
-        return Product::where('offer_id', $offerId)->latest()->get();
+        return Product::where('offer_id', $offerId)->latest()->first();
     }
 
     public function create(CreateUpdateProductDTO $dto): Product

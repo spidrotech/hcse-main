@@ -22,11 +22,17 @@ class OfferRepository
         return Offer::where('slug', $slug)->first();
     }
 
+    /**
+     * @return Collection<int, Offer>
+     */
     public function published(): Collection
     {
         return Offer::ofState('published')->with('products')->get();
     }
-
+    
+    /**
+     * @return Collection<int, Offer>
+     */
     public function all(): Collection
     {
         return Offer::all();

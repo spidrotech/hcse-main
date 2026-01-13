@@ -13,6 +13,9 @@ class CreateUpdateProductDTO
         public ?int $offerId = null,
     ) {}
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public static function fromArray(array $data, ?string $existingImage = null): self
     {
         return new self(
@@ -25,6 +28,9 @@ class CreateUpdateProductDTO
         );
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function toArray(): array
     {
         $arr = [

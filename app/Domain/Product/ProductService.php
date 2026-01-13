@@ -9,6 +9,9 @@ class ProductService
 {
     public function __construct(private ProductRepository $repository) {}
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function create(array $data): Product
     {
         if (isset($data['image'])) {
@@ -19,6 +22,9 @@ class ProductService
         return $this->repository->create($dto);
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function update(Product $product, array $data): Product
     {
         if (isset($data['image'])) {

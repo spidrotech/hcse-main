@@ -12,6 +12,11 @@ class CreateUpdateOfferDTO
         public OfferState $state,
     ) {}
 
+    /**
+     * @param array{name: string, slug: string, image?: string|null, description?: string|null, state: string|int} $data
+     * @param string|null $existingImage
+     * @return self
+     */
     public static function fromArray(array $data, ?string $existingImage = null): self
     {
         return new self(
@@ -22,7 +27,10 @@ class CreateUpdateOfferDTO
             state: OfferState::from($data['state']),
         );
     }
-
+    
+    /**
+     * @return array<string, mixed>
+     */
     public function toArray(): array
     {
         return [
